@@ -11,7 +11,7 @@
 <body>
 <div class="auth-wrap">
   <div class="auth-card" style="max-width:<?= $authWidth ?? '420px' ?>">
-    <div class="auth-logo">
-      <div class="logo-icon">📚</div>
+    <div class="auth-logo" style="text-align: center;">
+      <img src="<?= url('assets/img/StudyBuddy.png') ?>" alt="StudyBuddy Logo" style="height:60px;">
       <span>Study<em>Buddy</em></span>
     </div>

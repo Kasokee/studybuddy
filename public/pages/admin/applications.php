@@ -19,9 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = $user['name'];
 
             if ($action === 'approve') {
-                setFlash('success', "✅ {$name}'s tutor account has been approved. They can now log in.");
+                setFlash('success', "<i class='fa fa-check' aria-hidden='true'></i> {$name}'s tutor account has been approved. They can now log in.");
             } else {
-                setFlash('error', "✕ {$name}'s tutor application has been rejected.");
+                setFlash('error', "<i class='fa fa-times' aria-hidden='true'></i> {$name}'s tutor application has been rejected.");
             }
         } else {
             setFlash('error', 'User not found or not a tutor.');
@@ -65,7 +65,7 @@ require VIEW_PATH . '/layouts/main.php';
     </div>
     <div class="actions">
         <?php
-        $tabs = ['pending' => '⏳ Pending', 'approved' => '✅ Approved', 'rejected' => '✕ Rejected', 'all' => 'All'];
+        $tabs = ['pending' => '<i class="fa fa-hourglass-end" aria-hidden="true"></i> Pending', 'approved' => '<i class="fa fa-check" aria-hidden="true"></i> Approved', 'rejected' => '<i class="fa fa-times" aria-hidden="true"></i> Rejected', 'all' => 'All'];
         foreach ($tabs as $val => $label):
         ?>
             <a href="?status=<?= $val ?>"
@@ -85,7 +85,7 @@ require VIEW_PATH . '/layouts/main.php';
 <?php if ($filter === 'pending' && empty($applicants)): ?>
     <div class="card">
         <div class="empty">
-            <div class="empty-icon">🎉</div>
+            <div class="empty-icon"><i class="fa fa-check-circle" style="color:green;" aria-hidden="true"></i></div>
             <h3>No pending applications</h3>
             <p>All tutor applications have been reviewed. Check back later.</p>
         </div>
@@ -93,7 +93,7 @@ require VIEW_PATH . '/layouts/main.php';
 <?php elseif (empty($applicants)): ?>
     <div class="card">
         <div class="empty">
-            <div class="empty-icon">📭</div>
+            <div class="empty-icon"><i class="fa fa-inbox" aria-hidden="true"></i></div>
             <h3>No applications found</h3>
         </div>
     </div>
@@ -113,7 +113,7 @@ require VIEW_PATH . '/layouts/main.php';
                             <div class="fw-600" style="font-size:15px"><?= e($t['name']) ?></div>
                             <?php
                             $statusClasses = ['pending' => 'pending', 'approved' => 'approved', 'rejected' => 'cancelled'];
-                            $statusLabels  = ['pending' => '⏳ Pending', 'approved' => '✅ Approved', 'rejected' => '✕ Rejected'];
+                            $statusLabels  = ['pending' => '<i class="fa fa-hourglass-end" aria-hidden="true"></i> Pending', 'approved' => '<i class="fa fa-check" aria-hidden="true"></i> Approved', 'rejected' => '<i class="fa fa-times" aria-hidden="true"></i> Rejected'];
                             ?>
                             <span class="badge <?= $statusClasses[$t['account_status']] ?? 'pending' ?>">
                                 <?= $statusLabels[$t['account_status']] ?? $t['account_status'] ?>
@@ -121,11 +121,11 @@ require VIEW_PATH . '/layouts/main.php';
                         </div>
 
                         <div style="font-size:13px;color:var(--text-2);margin-bottom:6px">
-                            📧 <?= e($t['email']) ?>
+                            <i class="fa fa-envelope" aria-hidden="true"></i> <?= e($t['email']) ?>
                             &nbsp;·&nbsp;
-                            📚 <?= e($t['subject'] ?? 'No subject listed') ?>
+                            <i class="fa fa-book" aria-hidden="true"></i> <?= e($t['subject'] ?? 'No subject listed') ?>
                             &nbsp;·&nbsp;
-                            🗓️ Applied <?= fDate($t['created_at']) ?>
+                            <i class="fa fa-calendar" aria-hidden="true"></i> Applied <?= fDate($t['created_at']) ?>
                         </div>
 
                         <?php if (!empty($t['bio'])): ?>
@@ -152,7 +152,7 @@ require VIEW_PATH . '/layouts/main.php';
                                 <input type="hidden" name="action" value="reject">
                                 <button class="btn btn-danger" style="width:100%;justify-content:center"
                                     onclick="return confirm('Reject <?= e($t['name']) ?>\'s application?')">
-                                    ✕ Reject
+                                    <i class="fa fa-times" aria-hidden="true"></i> Reject
                                 </button>
                             </form>
 
@@ -171,7 +171,7 @@ require VIEW_PATH . '/layouts/main.php';
                                 <input type="hidden" name="user_id" value="<?= $t['id'] ?>">
                                 <input type="hidden" name="action" value="approve">
                                 <button class="btn btn-success btn-sm" style="width:100%;justify-content:center">
-                                    ✓ Approve Instead
+                                    <i class="fa fa-check" aria-hidden="true"></i> Approve Instead
                                 </button>
                             </form>
                         <?php endif; ?>

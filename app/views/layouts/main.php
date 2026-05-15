@@ -28,17 +28,17 @@ if ($userRole === 'student') {
     ];
 } elseif ($userRole === 'tutor') {
     $nav = [
-        ['key' => 'dashboard', 'icon' => '🏠', 'label' => 'Dashboard',   'href' => url('pages/tutor/dashboard.php')],
-        ['key' => 'schedule',  'icon' => '🗓️', 'label' => 'My Schedule', 'href' => url('pages/tutor/schedule.php')],
-        ['key' => 'sessions',  'icon' => '📋', 'label' => 'Sessions',     'href' => url('pages/tutor/sessions.php')],
+        ['key' => 'dashboard', 'icon' => '<i class="fa fa-home" style="color: black;" aria-hidden="true"></i>', 'label' => 'Dashboard',   'href' => url('pages/tutor/dashboard.php')],
+        ['key' => 'schedule',  'icon' => '<i class="fa fa-calendar" style="color: black;" aria-hidden="true"></i>', 'label' => 'My Schedule', 'href' => url('pages/tutor/schedule.php')],
+        ['key' => 'sessions',  'icon' => '<i class="fa fa-list" style="color: black;" aria-hidden="true"></i>', 'label' => 'Sessions',     'href' => url('pages/tutor/sessions.php')],
     ];
 } else {
     $nav = [
-        ['key' => 'dashboard',    'icon' => '🏠', 'label' => 'Dashboard',    'href' => url('pages/admin/dashboard.php')],
-        ['key' => 'applications', 'icon' => '⏳', 'label' => 'Applications', 'href' => url('pages/admin/applications.php'), 'badge' => $pendingApps],
-        ['key' => 'users',        'icon' => '👥', 'label' => 'Users',         'href' => url('pages/admin/users.php')],
-        ['key' => 'bookings',     'icon' => '📋', 'label' => 'All Bookings',  'href' => url('pages/admin/bookings.php')],
-        ['key' => 'tutors',       'icon' => '👨‍🏫', 'label' => 'Tutors',       'href' => url('pages/admin/tutors.php')],
+        ['key' => 'dashboard',    'icon' => '<i class="fa fa-home" style="color: black;" aria-hidden="true"></i>', 'label' => 'Dashboard',    'href' => url('pages/admin/dashboard.php')],
+        ['key' => 'applications', 'icon' => '<i class="fa fa-hourglass-end" style="color: black;" aria-hidden="true"></i>', 'label' => 'Applications', 'href' => url('pages/admin/applications.php'), 'badge' => $pendingApps],
+        ['key' => 'users',        'icon' => '<i class="fa fa-users" style="color: black;" aria-hidden="true"></i>', 'label' => 'Users',         'href' => url('pages/admin/users.php')],
+        ['key' => 'bookings',     'icon' => '<i class="fa fa-list" style="color: black;" aria-hidden="true"></i>', 'label' => 'All Bookings',  'href' => url('pages/admin/bookings.php')],
+        ['key' => 'tutors',       'icon' => '<i class="fa fa-chalkboard-user" style="color: black;" aria-hidden="true"></i>', 'label' => 'Tutors',       'href' => url('pages/admin/tutors.php')],
     ];
 }
 
@@ -61,7 +61,7 @@ $ac = avatarClass($userRole);
         <!-- ── SIDEBAR ─────────────────────────────────────── -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-logo">
-                <div class="logo-icon">📚</div>
+                <img src="<?= url('assets/img/StudyBuddy.png') ?>" alt="StudyBuddy Logo" style="height:45px;">
                 <span>Study<em>Buddy</em></span>
             </div>
 

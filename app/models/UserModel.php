@@ -117,11 +117,13 @@ class UserModel
         ");
     }
 
-    public function countByRole(string $role): int
+    public function countByRole(string $role, ?string $accountStatus = null): int
     {
-        return $this->db->count(
-            "SELECT COUNT(*) FROM users WHERE role = '" . $this->db->escape($role) . "'"
-        );
+        $where = "role = '" . $this->db->escape($role) . "'";
+        if ($accountStatus) {
+            $where .= " AND account_status = '" . $this->db->escape($accountStatus) . "'";
+        }
+        return $this->db->count("SELECT COUNT(*) FROM users WHERE $where");
     }
 
     public function countPendingTutors(): int

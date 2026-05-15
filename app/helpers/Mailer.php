@@ -139,7 +139,7 @@ class Mailer
         <!-- Header -->
         <tr>
           <td style="background:linear-gradient(135deg,#4f6ef7,#3a56e0);padding:32px 40px;text-align:center">
-            <div style="font-size:28px;margin-bottom:8px">📚</div>
+            <div style="font-size:28px;margin-bottom:8px"><i class="fa fa-book" style="color: #4f6ef7;" aria-hidden="true"></i></div>
             <div style="color:#ffffff;font-size:22px;font-weight:700;letter-spacing:-.3px">
               {$appName}
             </div>

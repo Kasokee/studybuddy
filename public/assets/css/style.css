@@ -343,4 +343,272 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   }
   .form-row { grid-template-columns: 1fr; }
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
+
+  /* Enhanced Mobile Responsiveness */
+  .header {
+    padding: 12px 16px;
+  }
+
+  .card {
+    margin: 12px 0;
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-val {
+    font-size: 28px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .btn-lg {
+    padding: 12px 18px;
+    width: 100%;
+  }
+
+  /* Form improvements for mobile */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-control, select, textarea, input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="time"] {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  /* Table optimizations for mobile */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 10px 8px;
+  }
+
+  /* Navigation improvements */
+  .nav-item {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .flex-between {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .actions > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Modal and overlay improvements */
+  .modal-content {
+    margin: 12px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Empty state improvements */
+  .empty {
+    padding: 30px 16px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+  }
+
+  /* Card title responsive */
+  .card-title {
+    font-size: 16px;
+  }
+
+  /* Sidebar improvements for small screens */
+  .sidebar {
+    width: 70vw;
+    max-width: 280px;
+  }
+
+  .sidebar-logo {
+    padding: 16px;
+  }
+
+  .sidebar-logo span {
+    font-size: 14px;
+  }
+
+  .sidebar-nav {
+    padding: 12px 8px;
+  }
+
+  .nav-section {
+    margin-bottom: 0;
+  }
+
+  .nav-label {
+    font-size: 9px;
+    padding: 6px 6px 2px;
+  }
+
+  /* Main content adjustments */
+  .main {
+    padding: 12px;
+  }
+
+  /* Grid adjustments */
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-1 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Badge improvements */
+  .badge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  /* Text size reductions */
+  .text-sm {
+    font-size: 11px;
+  }
+
+  .text-muted {
+    font-size: 12px;
+  }
+
+  /* Input focus improvements for mobile */
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Touch target improvements */
+  button, a.btn, .nav-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Message and notification improvements */
+  .alert, .success, .error, .warning {
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  /* Dropdown and select improvements */
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 36px;
+  }
+}
+
+/* Extra small screens (< 480px) */
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar {
+    width: 100vw;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-val {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 12px;
+    margin: 8px 0;
+  }
+
+  table {
+    font-size: 11px;
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .main {
+    padding: 8px;
+  }
+
+  .flex-between {
+    flex-direction: column;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+
+  .mb-3, .mb-2, .mb-1 {
+    margin-bottom: 8px;
+  }
+
+  .text-muted {
+    font-size: 11px;
+  }
 }

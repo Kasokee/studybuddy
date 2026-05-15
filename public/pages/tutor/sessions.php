@@ -76,7 +76,7 @@ require VIEW_PATH . '/layouts/main.php';
         <?php if (empty($bookings)): ?>
           <tr><td colspan="8">
             <div class="empty">
-              <div class="empty-icon">📭</div>
+              <div class="empty-icon"><i class="fa fa-inbox" aria-hidden="true"></i></div>
               <h3>No sessions found</h3>
               <p>Add availability slots to receive booking requests.</p>
             </div>
@@ -105,19 +105,19 @@ require VIEW_PATH . '/layouts/main.php';
                 <form method="POST">
                   <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
                   <input type="hidden" name="action"     value="approve">
-                  <button class="btn btn-success btn-sm">✓ Approve</button>
+                  <button class="btn btn-success btn-sm"><i class="fa fa-check" aria-hidden="true"></i> Approve</button>
                 </form>
                 <form method="POST">
                   <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
                   <input type="hidden" name="action"     value="reject">
                   <button class="btn btn-danger btn-sm"
-                          onclick="return confirm('Reject this booking?')">✕ Reject</button>
+                          onclick="return confirm('Reject this booking?')"><i class="fa fa-times" aria-hidden="true"></i> Reject</button>
                 </form>
               <?php elseif ($b['status'] === 'approved'): ?>
                 <form method="POST">
                   <input type="hidden" name="booking_id" value="<?= $b['id'] ?>">
                   <input type="hidden" name="action"     value="complete">
-                  <button class="btn btn-primary btn-sm">🏁 Complete</button>
+                  <button class="btn btn-primary btn-sm"><i class="fa fa-flag" aria-hidden="true"></i> Complete</button>
                 </form>
               <?php else: ?>
                 <span class="text-muted text-sm">—</span>

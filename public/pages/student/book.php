@@ -54,7 +54,7 @@ require VIEW_PATH . '/layouts/main.php';
 
 <div class="grid-2" style="align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:18px">📅 Book a Tutoring Session</div>
+    <div class="card-title" style="margin-bottom:18px"><i class="fa fa-calendar" aria-hidden="true"></i> Book a Tutoring Session</div>
 
     <form method="POST" id="bookForm">
       <div class="form-group">
@@ -97,14 +97,14 @@ require VIEW_PATH . '/layouts/main.php';
 
       <button type="submit" class="btn btn-primary"
               style="width:100%;justify-content:center;padding:12px">
-        📅 Confirm Booking
+        <i class="fa fa-calendar" aria-hidden="true"></i> Confirm Booking
       </button>
     </form>
   </div>
 
   <div style="display:flex;flex-direction:column;gap:16px">
     <div class="card">
-      <div class="card-title" style="margin-bottom:12px">ℹ️ How It Works</div>
+      <div class="card-title" style="margin-bottom:12px"><i class="fa fa-info-circle" aria-hidden="true"></i> How It Works</div>
       <ol style="padding-left:18px;font-size:13px;color:var(--text-2);line-height:2.2">
         <li>Choose a tutor from the list</li>
         <li>Pick an available time slot</li>
@@ -114,7 +114,7 @@ require VIEW_PATH . '/layouts/main.php';
       </ol>
     </div>
     <div class="card">
-      <div class="card-title" style="margin-bottom:8px">🔍 Browse First?</div>
+      <div class="card-title" style="margin-bottom:8px"><i class="fa fa-search" aria-hidden="true"></i> Browse First?</div>
       <p class="text-muted text-sm" style="margin-bottom:12px">
         Check profiles and full schedules before booking.
       </p>

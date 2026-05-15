@@ -238,13 +238,13 @@ $pageTitle = 'Account Status';
         <div class="status-card">
 
             <div class="logo-bar">
-                <div class="logo-icon">📚</div>
+                <div class="logo-icon"><i class="fa fa-book" style="color: white; font-size: 18px;" aria-hidden="true"></i></div>
                 <span>Study<em>Buddy</em></span>
             </div>
 
             <?php if ($status === 'pending'): ?>
-                <div class="status-icon pending">⏳</div>
-                <div class="status-badge pending">⏳ Under Review</div>
+                <div class="status-icon pending"><i class="fa fa-hourglass-end" aria-hidden="true"></i></div>
+                <div class="status-badge pending"><i class="fa fa-hourglass-end" aria-hidden="true"></i> Under Review</div>
                 <div class="status-title">Application Submitted!</div>
                 <div class="status-desc">
                     Hi <strong><?= e($firstName) ?></strong>! Your tutor account is currently being reviewed by the admin team.
@@ -255,7 +255,7 @@ $pageTitle = 'Account Status';
                 <div class="steps">
                     <div class="steps-title">Application Progress</div>
                     <div class="step">
-                        <div class="step-dot done">✓</div>
+                        <div class="step-dot done"><i class="fa fa-check" aria-hidden="true"></i></div>
                         <div class="step-text">
                             <strong>Account Created</strong>
                             <span>Your account has been successfully registered.</span>
@@ -278,7 +278,7 @@ $pageTitle = 'Account Status';
                 </div>
 
                 <button onclick="checkStatus()" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:14px">
-                    🔄 Check Status
+                    <i class="fa fa-refresh" aria-hidden="true"></i> Check Status
                 </button>
                 <p class="refresh-hint">
                     Auto-checking in <span id="countdown">30</span>s &nbsp;·&nbsp;
@@ -287,8 +287,8 @@ $pageTitle = 'Account Status';
 
             <?php elseif ($status === 'rejected'): ?>
                 <!-- ── REJECTED STATE ────────────────────────────────── -->
-                <div class="status-icon rejected">✕</div>
-                <div class="status-badge rejected">✕ Application Rejected</div>
+                <div class="status-icon rejected"><i class="fa fa-times" aria-hidden="true"></i></div>
+                <div class="status-badge rejected"><i class="fa fa-times" aria-hidden="true"></i> Application Rejected</div>
                 <div class="status-title">Application Not Approved</div>
                 <div class="status-desc">
                     Hi <strong><?= e($firstName) ?></strong>, unfortunately your tutor application was not approved at this time.
@@ -298,21 +298,21 @@ $pageTitle = 'Account Status';
                 <div class="steps">
                     <div class="steps-title">Application Progress</div>
                     <div class="step">
-                        <div class="step-dot done">✓</div>
+                        <div class="step-dot done"><i class="fa fa-check" aria-hidden="true"></i></div>
                         <div class="step-text">
                             <strong>Account Created</strong>
                             <span>Your account was registered.</span>
                         </div>
                     </div>
                     <div class="step">
-                        <div class="step-dot done">✓</div>
+                        <div class="step-dot done"><i class="fa fa-check" aria-hidden="true"></i></div>
                         <div class="step-text">
                             <strong>Admin Review</strong>
                             <span>Your application was reviewed by the admin team.</span>
                         </div>
                     </div>
                     <div class="step">
-                        <div class="step-dot blocked">✕</div>
+                        <div class="step-dot blocked"><i class="fa fa-times" aria-hidden="true"></i></div>
                         <div class="step-text">
                             <strong>Access Denied</strong>
                             <span>Your application was not approved.</span>
@@ -322,7 +322,7 @@ $pageTitle = 'Account Status';
 
                 <a href="mailto:admin@studybuddy.com" class="btn btn-ghost"
                     style="width:100%;justify-content:center;padding:12px;margin-bottom:12px">
-                    📧 Contact Admin
+                    <i class="fa fa-envelope" aria-hidden="true"></i> Contact Admin
                 </a>
                 <a href="<?= url('auth/logout.php') ?>" class="btn btn-danger"
                     style="width:100%;justify-content:center;padding:12px">

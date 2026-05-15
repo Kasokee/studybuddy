@@ -1,7 +1,6 @@
 <?php
 require_once dirname(__DIR__, 2) . '/app/helpers/bootstrap.php';
 
-// Already logged in → route to dashboard or status page
 if (Auth::check()) Auth::redirectToDashboard();
 
 $error   = '';
@@ -21,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user && password_verify($password, $user['password'])) {
             Auth::login($user);
 
-            // Tutors with non-approved status go to the status page
             if ($user['role'] === 'tutor' && $user['account_status'] !== 'approved') {
                 Auth::redirect(BASE_URL . '/auth/account_status.php');
             }

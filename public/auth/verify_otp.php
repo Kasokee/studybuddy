@@ -134,7 +134,7 @@ $expiresIn    = max(0, $reg['otp_expiry'] - time());
 $attemptsLeft = MAX_ATTEMPTS - ($reg['attempts'] ?? 0);
 $firstName    = explode(' ', $reg['name'])[0];
 
-$pageTitle = 'Verify Your Email';
+$pageTitle = 'Verification';
 $authWidth = '460px';
 require VIEW_PATH . '/layouts/auth.php';
 
@@ -146,7 +146,7 @@ renderFlash();
     <div style="width:72px;height:72px;background:var(--primary-light);border-radius:50%;
                 display:flex;align-items:center;justify-content:center;
                 font-size:32px;margin:0 auto 16px">
-      📧
+      <i class="fa fa-envelope" aria-hidden="true"></i>
     </div>
     <h2 class="auth-title" style="margin-bottom:6px">Check your email</h2>
     <p style="font-size:13.5px;color:var(--text-2);line-height:1.6">
@@ -194,7 +194,7 @@ renderFlash();
 
     <button type="submit" class="btn btn-primary"
             style="width:100%;justify-content:center;padding:12px;font-size:14px">
-      ✓ Verify Email & Create Account
+      <i class="fa fa-check" aria-hidden="true"></i> Verify Email & Create Account
     </button>
   </form>
 

@@ -81,7 +81,7 @@ function renderFlash(): void
 {
     $flash = getFlash();
     if (!$flash) return;
-    $icon = $flash['type'] === 'success' ? '✅' : '⚠️';
+    $icon = $flash['type'] === 'success' ? '<i class="fa fa-check-circle" aria-hidden="true"></i>' : '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i>';
     echo '<div class="alert alert-' . e($flash['type']) . '">' . $icon . ' ' . e($flash['msg']) . '</div>';
 }
 

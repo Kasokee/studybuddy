@@ -87,7 +87,7 @@ require VIEW_PATH . '/layouts/main.php';
         <?php if (empty($slots)): ?>
           <tr><td colspan="7">
             <div class="empty">
-              <div class="empty-icon">📭</div>
+              <div class="empty-icon"><i class="fa fa-inbox" aria-hidden="true"></i></div>
               <h3>No slots yet</h3>
               <p>Add your first availability slot so students can book you!</p>
             </div>
@@ -105,12 +105,12 @@ require VIEW_PATH . '/layouts/main.php';
             <div class="actions">
               <?php if ($s['status'] === 'open'): ?>
                 <button class="btn btn-ghost btn-sm"
-                        onclick='openEditModal(<?= json_encode($s) ?>)'>✏️ Edit</button>
+                        onclick='openEditModal(<?= json_encode($s) ?>)'><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button>
                 <form method="POST">
                   <input type="hidden" name="action"  value="delete">
                   <input type="hidden" name="slot_id" value="<?= $s['id'] ?>">
                   <button class="btn btn-danger btn-sm"
-                          onclick="return confirm('Delete this slot?')">🗑️</button>
+                          onclick="return confirm('Delete this slot?')"><i class="fa fa-trash" aria-hidden="true"></i></button>
                 </form>
               <?php else: ?>
                 <span class="text-muted text-sm">Reserved</span>
@@ -128,8 +128,8 @@ require VIEW_PATH . '/layouts/main.php';
 <div class="modal-overlay" id="addModal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">➕ Add Availability Slot</div>
-      <button class="modal-close" onclick="closeModal('addModal')">✕</button>
+      <div class="modal-title"><i class="fa fa-plus" aria-hidden="true"></i> Add Availability Slot</div>
+      <button class="modal-close" onclick="closeModal('addModal')"><i class="fa fa-times" aria-hidden="true"></i></button>
     </div>
     <form method="POST">
       <input type="hidden" name="action" value="add">
@@ -167,8 +167,8 @@ require VIEW_PATH . '/layouts/main.php';
 <div class="modal-overlay" id="editModal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">✏️ Edit Slot</div>
-      <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+      <div class="modal-title"><i class="fa fa-pencil" aria-hidden="true"></i> Edit Slot</div>
+      <button class="modal-close" onclick="closeModal('editModal')"><i class="fa fa-times" aria-hidden="true"></i></button>
     </div>
     <form method="POST">
       <input type="hidden" name="action"  value="edit">

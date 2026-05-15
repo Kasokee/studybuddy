@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Create Account';
+$pageTitle = 'Register';
 $authWidth = '480px';
 require VIEW_PATH . '/layouts/auth.php';
 ?>
@@ -95,7 +95,7 @@ require VIEW_PATH . '/layouts/auth.php';
   <div class="form-group">
     <label for="reg-email">Email Address <span style="color:var(--danger)">*</span></label>
     <input id="reg-email" type="email" name="email" class="form-control"
-           placeholder="you@example.com"
+           placeholder="catsu@catsu.edu.ph"
            value="<?= e($fields['email'] ?? '') ?>" required>
     <div class="form-hint">A 6-digit verification code will be sent to this address.</div>
   </div>
@@ -117,10 +117,10 @@ require VIEW_PATH . '/layouts/auth.php';
     <label for="role">I am a… <span style="color:var(--danger)">*</span></label>
     <select id="role" name="role" class="form-control" onchange="toggleTutorFields()">
       <option value="student" <?= ($fields['role'] ?? 'student') === 'student' ? 'selected' : '' ?>>
-        🎓 Student – get started right away
+        Student 
       </option>
       <option value="tutor" <?= ($fields['role'] ?? '') === 'tutor' ? 'selected' : '' ?>>
-        👨‍🏫 Tutor – requires admin approval
+        Tutor – requires admin approval
       </option>
     </select>
   </div>
@@ -150,7 +150,7 @@ require VIEW_PATH . '/layouts/auth.php';
 
   <button type="submit" class="btn btn-primary"
           style="width:100%;justify-content:center;padding:12px;font-size:14px">
-    Continue — Send Verification Code →
+    Continue
   </button>
 </form>
 

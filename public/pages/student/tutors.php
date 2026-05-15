@@ -43,7 +43,7 @@ require VIEW_PATH . '/layouts/main.php';
 <?php if (empty($tutors)): ?>
   <div class="card">
     <div class="empty">
-      <div class="empty-icon">🔍</div>
+      <div class="empty-icon"><i class="fa fa-search" aria-hidden="true"></i></div>
       <h3>No tutors found</h3>
       <p>Try a different search term.</p>
     </div>
@@ -75,7 +75,7 @@ require VIEW_PATH . '/layouts/main.php';
 
       <div class="actions">
         <a href="?<?= $search ? 'q=' . urlencode($search) . '&' : '' ?>view=<?= $t['tutor_id'] ?>"
-           class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">📅 Schedule</a>
+           class="btn btn-ghost btn-sm" style="flex:1;justify-content:center"><i class="fa fa-calendar" aria-hidden="true"></i> Schedule</a>
         <?php if (Auth::role() === 'student'): ?>
           <a href="<?= url('pages/student/book.php?tutor=' . $t['tutor_id']) ?>"
              class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Book</a>
@@ -92,16 +92,16 @@ require VIEW_PATH . '/layouts/main.php';
   <div class="modal" style="max-width:600px">
     <div class="modal-header">
       <div>
-        <div class="modal-title">📅 <?= e($viewData['tutor']['name']) ?>'s Schedule</div>
+        <div class="modal-title"><i class="fa fa-calendar" aria-hidden="true"></i> <?= e($viewData['tutor']['name']) ?>'s Schedule</div>
         <div class="text-muted text-sm"><?= e($viewData['tutor']['subject']) ?></div>
       </div>
       <a href="<?= url('pages/student/tutors.php' . ($search ? '?q=' . urlencode($search) : '')) ?>"
-         class="modal-close">✕</a>
+         class="modal-close"><i class="fa fa-times" aria-hidden="true"></i></a>
     </div>
 
     <?php if (empty($viewData['schedule'])): ?>
       <div class="empty">
-        <div class="empty-icon">📭</div>
+        <div class="empty-icon"><i class="fa fa-inbox" aria-hidden="true"></i></div>
         <h3>No upcoming slots</h3>
         <p>This tutor has no availability right now.</p>
       </div>

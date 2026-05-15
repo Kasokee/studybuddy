@@ -45,7 +45,7 @@ require VIEW_PATH . '/layouts/main.php';
       <tbody>
         <?php if (empty($tutors)): ?>
           <tr><td colspan="7">
-            <div class="empty"><div class="empty-icon">👨‍🏫</div><h3>No tutors yet</h3></div>
+            <div class="empty"><div class="empty-icon"><i class="fa fa-chalkboard-user" aria-hidden="true"></i></div><h3>No tutors yet</h3></div>
           </td></tr>
         <?php endif; ?>
         <?php foreach ($tutors as $t): ?>
@@ -69,7 +69,7 @@ require VIEW_PATH . '/layouts/main.php';
           <td>
             <button class="btn btn-ghost btn-sm"
                     onclick='openEditModal(<?= json_encode(['id'=>$t['id'],'subject'=>$t['subject'],'bio'=>$t['bio'] ?? '']) ?>)'>
-              ✏️ Edit
+              <i class="fa fa-pencil" aria-hidden="true"></i> Edit
             </button>
           </td>
         </tr>
@@ -83,8 +83,8 @@ require VIEW_PATH . '/layouts/main.php';
 <div class="modal-overlay" id="editTutorModal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">✏️ Edit Tutor Profile</div>
-      <button class="modal-close" onclick="closeModal('editTutorModal')">✕</button>
+      <div class="modal-title"><i class="fa fa-pencil" aria-hidden="true"></i> Edit Tutor Profile</div>
+      <button class="modal-close" onclick="closeModal('editTutorModal')"><i class="fa fa-times" aria-hidden="true"></i></button>
     </div>
     <form method="POST">
       <input type="hidden" name="action"   value="edit">

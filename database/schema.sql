@@ -115,6 +115,182 @@ INSERT INTO availability (tutor_id, date, start_time, end_time, mode) VALUES
 (2, DATE_ADD(CURDATE(), INTERVAL 1 DAY),  '10:00:00', '12:00:00', 'Online'),
 (2, DATE_ADD(CURDATE(), INTERVAL 3 DAY),  '13:00:00', '15:00:00', 'Face-to-face');
 
+-- ── tutor_qualifications ─────────────────────────────────────────
+-- Store tutor qualifications, certifications, and verification status
+CREATE TABLE IF NOT EXISTS tutor_qualifications (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    tutor_id     INT UNSIGNED NOT NULL,
+    qualification VARCHAR(200) NOT NULL,
+    description  TEXT,
+    verified     BOOLEAN DEFAULT FALSE,
+    verified_by  INT UNSIGNED,
+    verified_at  TIMESTAMP NULL,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_tutor_qualifications_tutor (tutor_id),
+    CONSTRAINT fk_tutor_qual_tutor FOREIGN KEY (tutor_id)
+        REFERENCES tutors(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── student_schedules ────────────────────────────────────────────
+-- Track student class schedules to prevent conflicts
+CREATE TABLE IF NOT EXISTS student_schedules (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    student_id   INT UNSIGNED NOT NULL,
+    class_name   VARCHAR(150) NOT NULL,
+    day_of_week  ENUM('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'),
+    start_time   TIME NOT NULL,
+    end_time     TIME NOT NULL,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_student_schedules_student (student_id),
+    CONSTRAINT fk_student_sched_student FOREIGN KEY (student_id)
+        REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── ratings_reviews ──────────────────────────────────────────────
+-- Store feedback and ratings for tutors and sessions
+CREATE TABLE IF NOT EXISTS ratings_reviews (
+    id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    booking_id       INT UNSIGNED NOT NULL,
+    from_user_id     INT UNSIGNED NOT NULL,
+    to_user_id       INT UNSIGNED NOT NULL,
+    rating           TINYINT UNSIGNED NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    review_text      TEXT,
+    created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_ratings_booking (booking_id),
+    KEY idx_ratings_from_user (from_user_id),
+    KEY idx_ratings_to_user (to_user_id),
+    CONSTRAINT fk_ratings_booking FOREIGN KEY (booking_id)
+        REFERENCES bookings(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_ratings_from FOREIGN KEY (from_user_id)
+        REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_ratings_to FOREIGN KEY (to_user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── messages ─────────────────────────────────────────────────────
+-- Direct messaging between students and tutors
+CREATE TABLE IF NOT EXISTS messages (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    from_user_id INT UNSIGNED NOT NULL,
+    to_user_id   INT UNSIGNED NOT NULL,
+    booking_id   INT UNSIGNED,
+    subject      VARCHAR(200),
+    message_text TEXT NOT NULL,
+    is_read      BOOLEAN DEFAULT FALSE,
+    created_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_messages_from (from_user_id),
+    KEY idx_messages_to (to_user_id),
+    KEY idx_messages_booking (booking_id),
+    KEY idx_messages_is_read (is_read),
+    CONSTRAINT fk_messages_from FOREIGN KEY (from_user_id)
+        REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_messages_to FOREIGN KEY (to_user_id)
+        REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_messages_booking FOREIGN KEY (booking_id)
+        REFERENCES bookings(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── notifications ────────────────────────────────────────────────
+-- Generic notification system for reminders and updates
+CREATE TABLE IF NOT EXISTS notifications (
+    id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id         INT UNSIGNED NOT NULL,
+    notification_type VARCHAR(50) NOT NULL,
+    title           VARCHAR(200) NOT NULL,
+    message         TEXT,
+    related_booking_id INT UNSIGNED,
+    is_read         BOOLEAN DEFAULT FALSE,
+    action_url      VARCHAR(500),
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expires_at      TIMESTAMP NULL,
+    PRIMARY KEY (id),
+    KEY idx_notifications_user (user_id),
+    KEY idx_notifications_type (notification_type),
+    KEY idx_notifications_is_read (is_read),
+    CONSTRAINT fk_notifications_user FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── attendance_logs ──────────────────────────────────────────────
+-- Track session attendance and reliability
+CREATE TABLE IF NOT EXISTS attendance_logs (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    booking_id   INT UNSIGNED NOT NULL,
+    attended_by  INT UNSIGNED,
+    status       ENUM('attended','absent','rescheduled') NOT NULL,
+    notes        TEXT,
+    logged_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_attendance_booking (booking_id),
+    KEY idx_attendance_attended_by (attended_by),
+    CONSTRAINT fk_attendance_booking FOREIGN KEY (booking_id)
+        REFERENCES bookings(id) ON DELETE CASCADE,
+    CONSTRAINT fk_attendance_user FOREIGN KEY (attended_by)
+        REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── waitlist ──────────────────────────────────────────────────────
+-- Waitlist for when no tutors are available
+CREATE TABLE IF NOT EXISTS waitlist (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    student_id  INT UNSIGNED NOT NULL,
+    subject     VARCHAR(150) NOT NULL,
+    preferred_date DATE,
+    preferred_start_time TIME,
+    preferred_end_time TIME,
+    mode        ENUM('Online','Face-to-face') DEFAULT 'Online',
+    notes       TEXT,
+    status      ENUM('active','matched','cancelled') NOT NULL DEFAULT 'active',
+    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    matched_at  TIMESTAMP NULL,
+    PRIMARY KEY (id),
+    KEY idx_waitlist_student (student_id),
+    KEY idx_waitlist_status (status),
+    CONSTRAINT fk_waitlist_student FOREIGN KEY (student_id)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── booking_rescheduling ─────────────────────────────────────────
+-- Track booking rescheduling history
+CREATE TABLE IF NOT EXISTS booking_rescheduling (
+    id                   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    booking_id           INT UNSIGNED NOT NULL,
+    original_availability_id INT UNSIGNED,
+    new_availability_id  INT UNSIGNED,
+    reason               VARCHAR(255),
+    requested_by         INT UNSIGNED NOT NULL,
+    status               ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+    created_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_reschedule_booking (booking_id),
+    KEY idx_reschedule_requested_by (requested_by),
+    CONSTRAINT fk_reschedule_booking FOREIGN KEY (booking_id)
+        REFERENCES bookings(id) ON DELETE CASCADE,
+    CONSTRAINT fk_reschedule_requested FOREIGN KEY (requested_by)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── privacy_consent ──────────────────────────────────────────────
+-- Track user privacy consent and data handling agreements
+CREATE TABLE IF NOT EXISTS privacy_consent (
+    id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id         INT UNSIGNED NOT NULL,
+    consent_type    VARCHAR(100) NOT NULL,
+    consent_given   BOOLEAN NOT NULL,
+    ip_address      VARCHAR(45),
+    user_agent      TEXT,
+    consented_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_privacy_user_type (user_id, consent_type),
+    KEY idx_privacy_user (user_id),
+    CONSTRAINT fk_privacy_user FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================
 -- Migration: Run this block if upgrading an existing install
 -- ============================================================
